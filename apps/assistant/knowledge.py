@@ -109,8 +109,17 @@ Platform super-admins manage organisations in the Django admin; they are not mem
 - Monthly accrual runs automatically for monthly-accrual types.
 
 # Attendance extras
-- Geofenced check-in: a location can store office coordinates and an allowed radius (default
-  200 m). A web check-in from outside the radius is flagged as outside the geofence.
+- Geofenced check-in, set up by the company Admin in two steps:
+  1. Organization -> Locations -> edit an office -> "Check-in area": enter latitude and longitude
+     (or press "Use my current location" while in the office, or paste "lat, lng" copied from a
+     map app) and the allowed distance (default 200 m).
+  2. Settings -> Company -> "Check-in location rule": Off (default), "Record and flag" (check-in
+     always allowed, outside-office check-ins are flagged) or "Office only" (check-in refused
+     unless the employee is within the allowed distance). It can only be turned on once at least
+     one active office has coordinates.
+  Employees are compared with their own office, or the nearest office with coordinates if theirs
+  has none. The browser asks for location permission when they press Check in. Flagged records
+  show an "Outside office" badge on Attendance -> All records (filter "Outside office only") and Team.
 - Overtime: shifts with overtime enabled track worked time beyond the full-day threshold (above
   a minimum number of minutes). The employee's manager or HR approves or rejects it from the
   Approvals inbox (/approvals, Overtime tab).
