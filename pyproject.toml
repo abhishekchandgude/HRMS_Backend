@@ -1,0 +1,43 @@
+[project]
+name = "hrms-backend"
+version = "0.1.0"
+description = "Multi-tenant HRMS API"
+requires-python = ">=3.12"
+dependencies = [
+  "Django>=6.0,<6.1",
+  "djangorestframework>=3.16",
+  "djangorestframework-simplejwt>=5.5",
+  "drf-spectacular>=0.28",
+  "django-filter>=25.1",
+  "psycopg[binary,pool]>=3.2",
+  "celery[redis]>=5.5",
+  "django-redis>=6.0",
+  "django-cors-headers>=4.7",
+  "django-environ>=0.12",
+  "openpyxl>=3.1",
+  "gunicorn>=23",
+  "whitenoise>=6.9",
+  "openai>=1.60",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-django>=4.11", "factory-boy>=3.3", "ruff>=0.11"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py"]
+testpaths = ["tests", "apps"]
+addopts = "-q --reuse-db"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+exclude = ["migrations", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B904", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"apps/core/management/commands/seed_demo.py" = ["E501"]
